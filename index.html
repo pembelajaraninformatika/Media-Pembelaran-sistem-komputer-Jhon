@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Komputer - Media Pembelajaran</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset & Global */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a237e;
+            --primary-dark: #0d1538;
+            --secondary: #283593;
+            --accent: #5c6bc0;
+            --light: #e8eaf6;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --gray: #f5f5f5;
+            --dark: #333;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .title-line {
+            height: 4px;
+            width: 80px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 35, 126, 0.9), rgba(40, 53, 147, 0.9)), url('https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light);
+            transform: translateY(-3px);
+        }
+
+        /* Tujuan Pembelajaran */
+        .objectives-section {
+            background-color: white;
+        }
+
+        .objectives-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .objective-card {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--accent);
+        }
+
+        .objective-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .objective-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .objective-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .objective-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .objective-content ul {
+            padding-left: 20px;
+            margin-top: 15px;
+        }
+
+        .objective-content li {
+            margin-bottom: 10px;
+        }
+
+        /* Materi Section */
+        .materi-section {
+            background-color: var(--gray);
+        }
+
+        .materi-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background-color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .materi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .materi-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .materi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .materi-img {
+            height: 200px;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .materi-body {
+            padding: 25px;
+        }
+
+        .materi-body h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .materi-body p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Kuis Section */
+        .quiz-section {
+            background-color: white;
+        }
+
+        .quiz-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            flex-grow: 1;
+            height: 8px;
+            background-color: var(--gray);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--success);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .quiz-question {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-option {
+            padding: 18px 20px;
+            background-color: var(--gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background-color: #e8e8e8;
+        }
+
+        .quiz-option.selected {
+            background-color: #e3f2fd;
+            border-left-color: var(--primary);
+        }
+
+        .quiz-option.correct {
+            background-color: #e8f5e9;
+            border-left-color: var(--success);
+        }
+
+        .quiz-option.incorrect {
+            background-color: #ffebee;
+            border-left-color: var(--danger);
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-score {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Tugas Section */
+        .tugas-section {
+            background-color: var(--gray);
+        }
+
+        .tugas-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .tugas-item {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tugas-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .tugas-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .tugas-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tugas-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-pending {
+            background-color: #fff3e0;
+            color: var(--warning);
+        }
+
+        .status-completed {
+            background-color: #e8f5e9;
+            color: var(--success);
+        }
+
+        .tugas-description {
+            margin-bottom: 25px;
+            color: #666;
+        }
+
+        .tugas-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Form Upload Tugas */
+        .upload-form {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .upload-form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-section p {
+            color: #b0b7e0;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #b0b7e0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b7e0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+            
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                margin-top: 20px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .materi-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .quiz-container, .tugas-container {
+                padding: 25px;
+            }
+            
+            .objective-card, .materi-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-laptop-code"></i>
+                    <div class="logo-text">
+                        <h1>Sistem Komputer</h1>
+                        <p>Media Pembelajaran Interaktif</p>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="nav-links" id="navLinks">
+                    <a href="#beranda" class="nav-link active">
+                        <i class="fas fa-home"></i> Beranda
+                    </a>
+                    <a href="#tujuan" class="nav-link">
+                        <i class="fas fa-bullseye"></i> Tujuan
+                    </a>
+                    <a href="#materi" class="nav-link">
+                        <i class="fas fa-book"></i> Materi
+                    </a>
+                    <a href="#kuis" class="nav-link">
+                        <i class="fas fa-question-circle"></i> Kuis
+                    </a>
+                    <a href="#tugas" class="nav-link">
+                        <i class="fas fa-tasks"></i> Tugas
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section (Beranda) -->
+    <section class="hero" id="beranda">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Belajar Sistem Komputer dengan Cara Menyenangkan</h1>
+                <p>Temukan dunia sistem komputer melalui media pembelajaran interaktif yang dirancang untuk membantu Anda memahami konsep, komponen, dan cara kerja komputer dengan mudah dan efektif.</p>
+                <div class="hero-buttons">
+                    <a href="#materi" class="btn btn-primary">
+                        <i class="fas fa-play-circle"></i> Mulai Belajar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tujuan Pembelajaran -->
+    <section class="objectives-section" id="tujuan">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tujuan Pembelajaran</h2>
+                <p>Setelah menyelesaikan materi sistem komputer ini, Anda diharapkan mampu:</p>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="objectives-container">
+                <div class="objective-card">
+                    <div class="objective-header">
+                        <div class="objective-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="objective-title">Memahami Konsep Sistem Komputer</h3>
+                    </div>
+                    <div class="objective-content">
+                        <p>Mendefinisikan apa itu sistem komputer dan menjelaskan konsepnya sebagai suatu kesatuan yang terdiri dari:</p>
+                        <ul>
+                            <li>Perangkat keras (hardware)</li>
+                            <li>Perangkat lunak (software)</li>
+                            <li>Pengguna (brainware)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="objective-header">
+                        <div class="objective-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3 class="objective-title">Mengidentifikasi Komponen Hardware Dan Software</h3>
+                    </div>
+                    <div class="objective-content">
+                        <p>Mengidentifikasi dan menyebutkan setiap komponen utama perangkat keras yang membangun sebuah komputer:</p>
+                        <ul>
+                            <li>CPU (Central Processing Unit)</li>
+                            <li>RAM (Random Access Memory)</li>
+                            <li>Storage (Penyimpanan)</li>
+                            <li>Motherboard (Papan Induk)</li>
+                            <li>Perangkat Input/Output</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="objective-header">
+                        <div class="objective-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3 class="objective-title">Memahami Fungsi dan Interaksi Komponen</h3>
+                    </div>
+                    <div class="objective-content">
+                        <p>Menjelaskan fungsi dasar dari setiap komponen utama dan memahami bagaimana komponen-komponen ini saling berinteraksi dan bekerja sama:</p>
+                        <ul>
+                            <li>Fungsi CPU sebagai otak komputer</li>
+                            <li>Peran RAM sebagai memori sementara</li>
+                            <li>Cara kerja storage untuk penyimpanan permanen</li>
+                            <li>Motherboard sebagai penghubung semua komponen</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="objective-header">
+                        <div class="objective-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3 class="objective-title">Membedakan Karakteristik Komponen</h3>
+                    </div>
+                    <div class="objective-content">
+                        <p>Membedakan peran dan karakteristik kunci antara komponen-komponen utama sistem komputer:</p>
+                        <ul>
+                            <li>Perbedaan RAM dan Storage</li>
+                            <li>Fungsi CPU vs GPU</li>
+                            <li>Jenis-jenis storage (HDD, SSD, NVMe)</li>
+                            <li>Perangkat input vs output</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Materi Pembelajaran -->
+    <section class="materi-section" id="materi">
+        <div class="container">
+            <div class="section-title">
+                <h2>Materi Pembelajaran</h2>
+                <p>Pelajari komponen-komponen sistem komputer melalui materi interaktif berikut</p>
+                <div class="title-line"></div>
+               </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+        <div class="content-card">
+            <div class="card-header">
+                <h2><i class="fas fa-desktop"></i> Definisi & Komponen Sistem Komputer</h2>
+            </div>
+            <div class="card-body">
+                <div class="definition">
+                    <p>Sistem komputer adalah suatu kesatuan elemen yang saling berkaitan dan berinteraksi untuk menjalankan proses pengolahan data, sehingga menghasilkan informasi yang bermanfaat. Sistem ini bekerja secara sinergis di mana setiap komponen memiliki peran khusus yang saling melengkapi.</p>
+                </div>
+            <!-- Hardware Tab -->
+            <div class="tab-content active" id="hardware">
+                <div class="materi-grid">
+                    <div class="materi-card">
+                        <div class="materi-img">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div class="materi-body">
+                            <h3>HARDWARE (Perangkat Keras)</h3>
+                            <p>Hardware adalah komponen fisik dari komputer atau perangkat teknologi yang bisa dilihat dan disentuh secara langsung. Hardware berfungsi untuk mendukung proses input, proses, output, penyimpanan, dan komunikasi dalam sistem komputer.
+                            <p>Contoh: 
+                            <p>Input: Keyboard, mouse, scanner. 
+                                <p>Output: Monitor, speaker, printer. 
+                                    <p>Proses: CPU, RAM. Penyimpanan: HDD, SSD, Flashdisk, Cloud.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="materi-card">
+                        <div class="materi-img">
+                            <i class="fas fa-memory"></i>
+                        </div>
+                        <div class="materi-body">
+                            <h3>Software (perangkat lunak) </h3>
+                            <p>Software adalah sekumpulan program, instruksi, atau data yang dibuat untuk menjalankan tugas tertentu pada komputer. Berbeda dengan hardware, software tidak memiliki bentuk fisik dan tidak bisa disentuh, tetapi sangat penting karena software-lah yang memerintahkan hardware agar bekerja.
+                                <p>Contoh:
+                                    <p>Aplikasi: Office, Web Browser, Editing, LMS.
+                                        <p>Sistem Operasi: Windows, Linux, macOS</p>
+                        </div>
+                    </div>
+                    
+                    <div class="materi-card">
+                        <div class="materi-img">
+                            <i class="fas fa-hdd"></i>
+                        </div>
+                        <div class="materi-body">
+                            <h3>Brainware</h3>
+                            <p>Brainware adalah orang yang mengoperasikan, mengelola, dan menggunakan komputer serta perangkat teknologi lainnya. Brainware berperan penting karena tanpa pengguna, hardware dan software tidak dapat berfungsi sesuai tujuan.
+                                <p>Contoh:
+                                    <p>Pengguna komputer: operator, programmer, teknisi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Software Tab -->
+            <div class="tab-content" id="software">
+                <div class="materi-grid">
+                    <div class="materi-card">
+                        <div class="materi-img">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <div class="materi-body">
+                            <h3>Sistem Operasi</h3>
+                            <p>Sistem operasi adalah perangkat lunak yang mengelola sumber daya komputer dan menyediakan layanan untuk aplikasi perangkat lunak.</p>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-info-circle"></i> Pelajari Lebih Lanjut
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="materi-card">
+                        <div class="materi-img">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="materi-body">
+                            <h3>Aplikasi Perangkat Lunak</h3>
+                            <p>Program komputer yang dirancang untuk melakukan tugas tertentu. Contoh: pengolah kata, spreadsheet, browser web, dan aplikasi khusus lainnya.</p>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-info-circle"></i> Pelajari Lebih Lanjut
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="materi-card">
+                        <div class="materi-img">
+                            <i class="fas fa-terminal"></i>
+                        </div>
+                        <div class="materi-body">
+                            <h3>Utilitas Sistem</h3>
+                            <p>Program yang membantu menganalisis, mengkonfigurasi, mengoptimalkan, atau memelihara komputer. Contoh: antivirus, disk cleanup, backup tools.</p>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-info-circle"></i> Pelajari Lebih Lanjut
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Interaksi Tab -->
+            <div class="tab-content" id="interaksi">
+                <div class="materi-grid">
+                    <div class="materi-card">
+                        <div class="materi-img">
+                            <i class="fas fa-sitemap"></i>
+                        </div>
+                        <div class="materi-body">
+                            <h3>Alur Data dalam Komputer</h3>
+                            <p>Memahami bagaimana data mengalir dari input, diproses oleh CPU, disimpan di memori, dan dihasilkan sebagai output.</p>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-info-circle"></i> Pelajari Lebih Lanjut
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="materi-card">
+                        <div class="materi-img">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="materi-body">
+                            <h3>Komunikasi Antar Komponen</h3>
+                            <p>Bagaimana komponen komputer berkomunikasi melalui bus sistem, port I/O, dan protokol komunikasi yang berbeda.</p>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-info-circle"></i> Pelajari Lebih Lanjut
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="materi-card">
+                        <div class="materi-img">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="materi-body">
+                            <h3>Optimasi Kinerja Sistem</h3>
+                            <p>Teknik dan strategi untuk meningkatkan kinerja sistem komputer melalui konfigurasi hardware dan software yang optimal.</p>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-info-circle"></i> Pelajari Lebih Lanjut
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Kuis Interaktif -->
+    <section class="quiz-section" id="kuis">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kuis Sistem Komputer</h2>
+                <p>Uji pemahaman Anda tentang sistem komputer dengan kuis berikut</p>
+                <div class="title-line"></div>
+            </div>
+                <div class="quiz-progress">
+                    <span id="currentQuestion">1</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quizProgressFill"></div>
+                    </div>
+                    <span id="totalQuestions">5</span>
+                </div>
+                
+                <div class="quiz-question" id="quizQuestion">
+                    Pertanyaan akan muncul di sini
+                </div>
+                
+                <div class="quiz-options" id="quizOptions">
+                    <!-- Opsi akan diisi oleh JavaScript -->
+                </div>
+                
+                <div class="quiz-controls">
+                    <div class="quiz-score">
+                        Skor: <span id="quizScore">0</span>
+                    </div>
+                    <div>
+                        <button class="btn btn-secondary" id="prevBtn">
+                            <i class="fas fa-arrow-left"></i> Sebelumnya
+                        </button>
+                        <button class="btn btn-primary" id="nextBtn">
+                            Selanjutnya <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="btn btn-primary" id="submitBtn" style="display: none;">
+                            <i class="fas fa-paper-plane"></i> Kirim Jawaban
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wordwall Integration -->
+            <div class="wordwall-container">
+                <div class="section-title" style="margin-bottom: 20px;">
+                    <h3 style="font-size: 1.8rem;">Game Interaktif </h3>
+                    <p style="font-size: 1.1rem;">Tantang diri Anda dengan game interaktif tentang sistem komputer berikut ini</p>
+                </div>
+                
+                <div class="wordwall-content">
+                    <p style="margin-bottom: 20px; color: #666;">
+                        Klik link di bawah untuk mengakses game interaktif "Sistem Komputer". 
+                        Game ini akan menguji pengetahuan Anda dengan cara yang lebih menyenangkan dan interaktif!
+                    </p>
+                    
+                    <a href="https://wordwall.net/id/resource/62946380/informatika/sistem-komputer" 
+                       target="_blank" 
+                       class="wordwall-link">
+                        <i class="fas fa-external-link-alt"></i>Mainkan Game
+                    </a>
+<script>
+    // Data kuis
+    const quizData = [
+        {
+            question: "Apa yang dimaksud dengan sistem komputer?",
+            options: [
+                "Perangkat keras saja yang membentuk komputer",
+                "Kombinasi perangkat keras, perangkat lunak, dan pengguna",
+                "Hanya perangkat lunak yang dijalankan di komputer",
+                "Kumpulan program aplikasi saja"
+            ],
+            correct: 1,
+            explanation: "Sistem komputer adalah kesatuan yang terdiri dari perangkat keras (hardware), perangkat lunak (software), dan pengguna (brainware) yang saling berinteraksi untuk mencapai tujuan tertentu."
+        },
+        {
+            question: "Komponen mana yang berfungsi sebagai 'otak' dari komputer?",
+            options: [
+                "RAM",
+                "Storage (HDD/SSD)",
+                "CPU (Processor)",
+                "Motherboard"
+            ],
+            correct: 2,
+            explanation: "CPU (Central Processing Unit) adalah otak komputer yang bertugas menjalankan instruksi program dan memproses data."
+        },
+        {
+            question: "Apa perbedaan utama antara RAM dan Storage?",
+            options: [
+                "RAM lebih cepat dan volatile, Storage lebih lambat dan non-volatile",
+                "RAM untuk penyimpanan permanen, Storage untuk penyimpanan sementara",
+                "RAM hanya untuk gaming, Storage hanya untuk dokumen",
+                "Tidak ada perbedaan signifikan"
+            ],
+            correct: 0,
+            explanation: "RAM (Random Access Memory) adalah memori volatile yang lebih cepat digunakan untuk penyimpanan sementara, sedangkan Storage (HDD/SSD) adalah memori non-volatile yang lebih lambat digunakan untuk penyimpanan permanen."
+        },
+        {
+            question: "Komponen mana yang menghubungkan semua komponen komputer?",
+            options: [
+                "Power Supply",
+                "CPU",
+                "Motherboard",
+                "GPU"
+            ],
+            correct: 2,
+            explanation: "Motherboard adalah papan sirkuit utama yang menghubungkan semua komponen komputer seperti CPU, RAM, storage, dan kartu ekspansi."
+        },
+        {
+            question: "Apa fungsi utama dari Power Supply Unit (PSU)?",
+            options: [
+                "Menghasilkan panas untuk sistem pendingin",
+                "Mengubah daya AC menjadi DC untuk komponen komputer",
+                "Menampilkan gambar di monitor",
+                "Menyimpan data secara permanen"
+            ],
+            correct: 1,
+            explanation: "PSU mengubah daya AC dari stopkontak menjadi daya DC yang dibutuhkan komponen komputer (12V, 5V, dan 3.3V) dan mendistribusikannya ke semua komponen."
+        }
+    ];
+
+    // Variabel state
+    let currentQuestion = 0;
+    let score = 0;
+    let userAnswers = new Array(quizData.length).fill(null);
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', function() {
+        initNavigation();
+        initQuiz();
+        
+        // Tampilkan pertanyaan pertama
+        showQuestion(currentQuestion);
+    });
+
+    // Fungsi untuk inisialisasi navigasi
+    function initNavigation() {
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Smooth scroll untuk navigasi
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                // Update active link
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Smooth scroll ke section
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+                
+                // Tutup mobile menu jika terbuka
+                navLinks.classList.remove('active');
+            });
+        });
+    }
+
+    // Fungsi untuk inisialisasi kuis
+    function initQuiz() {
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const totalQuestions = document.getElementById('totalQuestions');
+        
+        // Set total questions
+        totalQuestions.textContent = quizData.length;
+        
+        // Event listeners untuk tombol kuis
+        prevBtn.addEventListener('click', function() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        });
+        
+        nextBtn.addEventListener('click', function() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            }
+        });
+        
+        submitBtn.addEventListener('click', function() {
+            submitQuiz();
+        });
+    }
+
+    // Fungsi untuk menampilkan pertanyaan
+    function showQuestion(index) {
+        const question = quizData[index];
+        const quizQuestion = document.getElementById('quizQuestion');
+        const quizOptions = document.getElementById('quizOptions');
+        const currentQuestionEl = document.getElementById('currentQuestion');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const progressFill = document.getElementById('quizProgressFill');
+        
+        // Update nomor pertanyaan
+        currentQuestionEl.textContent = index + 1;
+        
+        // Update progress bar
+        const progress = ((index + 1) / quizData.length) * 100;
+        progressFill.style.width = `${progress}%`;
+        
+        // Update tombol navigasi
+        prevBtn.style.display = index === 0 ? 'none' : 'inline-flex';
+        nextBtn.style.display = index === quizData.length - 1 ? 'none' : 'inline-flex';
+        submitBtn.style.display = index === quizData.length - 1 ? 'inline-flex' : 'none';
+        
+        // Tampilkan pertanyaan
+        quizQuestion.textContent = question.question;
+        
+        // Tampilkan opsi jawaban
+        quizOptions.innerHTML = '';
+        question.options.forEach((option, i) => {
+            const optionEl = document.createElement('div');
+            optionEl.className = 'quiz-option';
+            
+            // Tandai jika sudah dipilih sebelumnya
+            if (userAnswers[index] === i) {
+                optionEl.classList.add('selected');
+                
+                // Tandai sebagai benar/salah jika sudah dikoreksi
+                if (userAnswers[index] === question.correct) {
+                    optionEl.classList.add('correct');
+                } else {
+                    optionEl.classList.add('incorrect');
+                }
+            }
+            
+            optionEl.textContent = option;
+            optionEl.addEventListener('click', function() {
+                selectAnswer(index, i);
+            });
+            
+            quizOptions.appendChild(optionEl);
+        });
+    }
+
+    // Fungsi untuk memilih jawaban
+    function selectAnswer(questionIndex, answerIndex) {
+        // Simpan jawaban user
+        userAnswers[questionIndex] = answerIndex;
+        
+        // Tampilkan pertanyaan lagi untuk update tampilan
+        showQuestion(questionIndex);
+        
+        // Update skor jika jawaban benar
+        if (answerIndex === quizData[questionIndex].correct) {
+            // Hitung ulang skor
+            score = userAnswers.reduce((total, answer, idx) => {
+                return total + (answer === quizData[idx].correct ? 1 : 0);
+            }, 0);
+            
+            // Update tampilan skor
+            document.getElementById('quizScore').textContent = score;
+        }
+    }
+
+    // Fungsi untuk submit kuis
+    function submitQuiz() {
+        // Hitung skor akhir
+        score = userAnswers.reduce((total, answer, idx) => {
+            return total + (answer === quizData[idx].correct ? 1 : 0);
+        }, 0);
+        
+        // Tampilkan hasil
+        const quizContainer = document.querySelector('.quiz-container');
+        quizContainer.innerHTML = `
+            <div class="quiz-header">
+                <h3>Hasil Kuis Sistem Komputer</h3>
+                <p>Anda telah menyelesaikan kuis dengan hasil berikut:</p>
+            </div>
+            
+            <div style="text-align: center; margin: 40px 0;">
+                <div style="font-size: 4rem; color: ${score >= 3 ? 'var(--success)' : 'var(--danger)'}; margin-bottom: 20px;">
+                    ${score}/${quizData.length}
+                </div>
+                <div style="font-size: 1.5rem; margin-bottom: 30px;">
+                    ${score >= 3 ? '🎉 Selamat! Anda memahami materi dengan baik.' : '📚 Perlu belajar lagi. Coba ulangi materi!'}
+                </div>
+                
+                <div style="background-color: #f0f7ff; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h4 style="color: var(--primary); margin-bottom: 10px;">
+                        <i class="fas fa-gamepad"></i> Ingin Tantangan Lebih?
+                    </h4>
+                    <p style="margin-bottom: 15px;">Coba game interaktif di Wordwall untuk menguji pengetahuan Anda dengan cara yang lebih menyenangkan!</p>
+                    <a href="https://wordwall.net/id/resource/62946380/informatika/sistem-komputer" 
+                       target="_blank" 
+                       class="btn btn-primary" 
+                       style="margin-top: 10px;">
+                        <i class="fas fa-external-link-alt"></i> Buka Game Wordwall
+                    </a>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <h4 style="color: var(--primary); margin-bottom: 15px;">Review Jawaban:</h4>
+                ${quizData.map((q, i) => `
+                    <div style="margin-bottom: 15px; padding: 15px; background-color: ${userAnswers[i] === q.correct ? '#e8f5e9' : '#ffebee'}; border-radius: 8px;">
+                        <div style="font-weight: 600; margin-bottom: 5px;">Pertanyaan ${i+1}: ${q.question}</div>
+                        <div style="color: #666; font-size: 0.9rem;">${q.explanation}</div>
+                    </div>
+                `).join('')}
+            </div>
+            
+            <div style="text-align: center; display: flex; gap: 15px; justify-content: center;">
+                <button class="btn btn-primary" onclick="restartQuiz()">
+                    <i class="fas fa-redo"></i> Ulang Kuis
+                </button>
+                <a href="https://wordwall.net/id/resource/62946380/informatika/sistem-komputer" 
+                   target="_blank" 
+                   class="btn btn-secondary">
+                    <i class="fas fa-gamepad"></i> Coba Game Wordwall
+                </a>
+            </div>
+        `;
+    }
+
+    // Fungsi untuk memulai ulang kuis
+    function restartQuiz() {
+        // Reset state
+        currentQuestion = 0;
+        score = 0;
+        userAnswers = new Array(quizData.length).fill(null);
+        
+        // Reset tampilan
+        document.getElementById('quizScore').textContent = '0';
+        
+        // Reload halaman untuk reset kuis
+        location.reload();
+    }
+</script>
+</body>
+</html>
+    <!-- Tugas -->
+    <section class="tugas-section" id="tugas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tugas & Evaluasi</h2>
+                <p>Kerjakan tugas berikut untuk menerapkan pengetahuan Anda</p>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="tugas-container">
+                <div class="tugas-item">
+                    <div class="tugas-header">
+                        <h3 class="tugas-title">
+                            <i class="fas fa-file-alt"></i> Tugas Proyek 1: Diagram Sistem Komputer
+                        </h3>
+                        <span class="tugas-status status-pending">Selamat Mengerjakan</span>
+                    </div>
+                    <div class="tugas-description">
+                        <p>Buatlah diagram yang menunjukkan komponen utama sistem komputer dan hubungan antar komponen tersebut. Jelaskan fungsi masing-masing komponen dalam diagram Anda.</p>
+                        <p><strong>Instruksi:</strong></p>
+                        <ul>
+                            <li>Gunakan tools seperti draw.io, Microsoft Visio, atau aplikasi diagram lainnya</li>
+                            <li>Sertakan minimal 5 komponen utama sistem komputer</li>
+                            <li>Tambahkan penjelasan singkat untuk setiap komponen</li>
+                            <li>Format file: PDF atau gambar (JPG/PNG)</li>
+                        </ul>
+                        <p><strong>Deadline:</strong> Senin 19 Januari 2026</p>
+                    </div>
+                    <div class="tugas-actions">
+                        <button class="btn btn-primary" onclick="openUploadForm(1)">
+                            <i class="fas fa-upload"></i> Upload Tugas
+                        </button>
+                    </div>
+                    
+                    <div class="upload-form" id="uploadForm1">
+                        <h4>Upload Tugas 1</h4>
+                        <form id="tugasForm1">
+                            <div class="form-group">
+                                <label for="nama1">Nama Lengkap</label>
+                                <input type="text" id="nama1" class="form-control" placeholder="Masukkan nama lengkap" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nim1">NIM / Nomor Induk</label>
+                                <input type="text" id="nim1" class="form-control" placeholder="Masukkan NIM" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="file1">File Tugas</label>
+                                <input type="file" id="file1" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
+                                <small>Format file: PDF, JPG, atau PNG (maks. 5MB)</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="keterangan1">Keterangan Tambahan</label>
+                                <textarea id="keterangan
+
+                                
